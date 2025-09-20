@@ -1,0 +1,35 @@
+Create src/main/resources/application.yml:
+
+server:
+  port: 8686
+  servlet:
+    context-path: /
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# CXF Configuration
+cxf:
+  path: /soap
+  servlet:
+    init:
+      service-list-path: /soap
+
+logging:
+  level:
+    org.example: DEBUG
+    org.apache.cxf: INFO
+    org.springframework.ws: DEBUG

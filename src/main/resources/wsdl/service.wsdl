@@ -1,0 +1,78 @@
+<wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:tns="http://example.com/userservice" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:ns2="http://schemas.xmlsoap.org/soap/http" xmlns:ns1="http://service.xmlsoapdemo.example.org/"
+                  name="UserSoapService" targetNamespace="http://example.com/userservice">
+    <wsdl:import location="http://localhost:8686/soap/userservice?wsdl=UserSoapService.wsdl"
+                 namespace="http://service.xmlsoapdemo.example.org/"></wsdl:import>
+    <wsdl:binding name="UserSoapServiceSoapBinding" type="ns1:UserSoapService">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="searchUsers">
+            <soap:operation soapAction="" style="document"/>
+            <wsdl:input name="searchUsers">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="searchUsersResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="createUser">
+            <soap:operation soapAction="" style="document"/>
+            <wsdl:input name="createUser">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="createUserResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="deleteUser">
+            <soap:operation soapAction="" style="document"/>
+            <wsdl:input name="deleteUser">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="deleteUserResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="updateUser">
+            <soap:operation soapAction="" style="document"/>
+            <wsdl:input name="updateUser">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="updateUserResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getActiveUsers">
+            <soap:operation soapAction="" style="document"/>
+            <wsdl:input name="getActiveUsers">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="getActiveUsersResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getUserById">
+            <soap:operation soapAction="" style="document"/>
+            <wsdl:input name="getUserById">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="getUserByIdResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getAllUsers">
+            <soap:operation soapAction="" style="document"/>
+            <wsdl:input name="getAllUsers">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="getAllUsersResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="UserSoapService">
+        <wsdl:port binding="tns:UserSoapServiceSoapBinding" name="UserSoapPort">
+            <soap:address location="http://localhost:8686/soap/userservice"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>
