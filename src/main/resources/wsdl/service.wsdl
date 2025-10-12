@@ -1,78 +1,336 @@
-<wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
-                  xmlns:tns="http://example.com/userservice" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
-                  xmlns:ns2="http://schemas.xmlsoap.org/soap/http" xmlns:ns1="http://service.xmlsoapdemo.example.org/"
-                  name="UserSoapService" targetNamespace="http://example.com/userservice">
-    <wsdl:import location="http://localhost:8686/soap/userservice?wsdl=UserSoapService.wsdl"
-                 namespace="http://service.xmlsoapdemo.example.org/"></wsdl:import>
-    <wsdl:binding name="UserSoapServiceSoapBinding" type="ns1:UserSoapService">
-        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
-        <wsdl:operation name="searchUsers">
-            <soap:operation soapAction="" style="document"/>
-            <wsdl:input name="searchUsers">
-                <soap:body use="literal"/>
-            </wsdl:input>
-            <wsdl:output name="searchUsersResponse">
-                <soap:body use="literal"/>
-            </wsdl:output>
-        </wsdl:operation>
-        <wsdl:operation name="createUser">
-            <soap:operation soapAction="" style="document"/>
-            <wsdl:input name="createUser">
-                <soap:body use="literal"/>
-            </wsdl:input>
-            <wsdl:output name="createUserResponse">
-                <soap:body use="literal"/>
-            </wsdl:output>
-        </wsdl:operation>
-        <wsdl:operation name="deleteUser">
-            <soap:operation soapAction="" style="document"/>
-            <wsdl:input name="deleteUser">
-                <soap:body use="literal"/>
-            </wsdl:input>
-            <wsdl:output name="deleteUserResponse">
-                <soap:body use="literal"/>
-            </wsdl:output>
-        </wsdl:operation>
-        <wsdl:operation name="updateUser">
-            <soap:operation soapAction="" style="document"/>
-            <wsdl:input name="updateUser">
-                <soap:body use="literal"/>
-            </wsdl:input>
-            <wsdl:output name="updateUserResponse">
-                <soap:body use="literal"/>
-            </wsdl:output>
-        </wsdl:operation>
-        <wsdl:operation name="getActiveUsers">
-            <soap:operation soapAction="" style="document"/>
-            <wsdl:input name="getActiveUsers">
-                <soap:body use="literal"/>
-            </wsdl:input>
-            <wsdl:output name="getActiveUsersResponse">
-                <soap:body use="literal"/>
-            </wsdl:output>
-        </wsdl:operation>
-        <wsdl:operation name="getUserById">
-            <soap:operation soapAction="" style="document"/>
-            <wsdl:input name="getUserById">
-                <soap:body use="literal"/>
-            </wsdl:input>
-            <wsdl:output name="getUserByIdResponse">
-                <soap:body use="literal"/>
-            </wsdl:output>
-        </wsdl:operation>
-        <wsdl:operation name="getAllUsers">
-            <soap:operation soapAction="" style="document"/>
-            <wsdl:input name="getAllUsers">
-                <soap:body use="literal"/>
-            </wsdl:input>
-            <wsdl:output name="getAllUsersResponse">
-                <soap:body use="literal"/>
-            </wsdl:output>
-        </wsdl:operation>
-    </wsdl:binding>
-    <wsdl:service name="UserSoapService">
-        <wsdl:port binding="tns:UserSoapServiceSoapBinding" name="UserSoapPort">
-            <soap:address location="http://localhost:8686/soap/userservice"/>
-        </wsdl:port>
-    </wsdl:service>
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns1="http://service.xmlsoapdemo.example.org/" name="UserSoapService" targetNamespace="http://service.xmlsoapdemo.example.org/">
+  <wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://service.xmlsoapdemo.example.org/" elementFormDefault="unqualified" targetNamespace="http://service.xmlsoapdemo.example.org/" version="1.0">
+
+  <xs:element name="CreateUserRequest" type="tns:CreateUserRequest"/>
+
+  <xs:element name="CreateUserResponse" type="tns:CreateUserResponse"/>
+
+  <xs:element name="DeleteUserRequest" type="tns:DeleteUserRequest"/>
+
+  <xs:element name="DeleteUserResponse" type="tns:DeleteUserResponse"/>
+
+  <xs:element name="GetActiveUsersRequest" type="tns:GetActiveUsersRequest"/>
+
+  <xs:element name="GetAllUsersRequest" type="tns:GetAllUsersRequest"/>
+
+  <xs:element name="GetAllUsersResponse" type="tns:GetAllUsersResponse"/>
+
+  <xs:element name="GetUserByIdRequest" type="tns:GetUserByIdRequest"/>
+
+  <xs:element name="GetUserByIdResponse" type="tns:GetUserByIdResponse"/>
+
+  <xs:element name="SearchUsersRequest" type="tns:SearchUsersRequest"/>
+
+  <xs:element name="UpdateUserRequest" type="tns:UpdateUserRequest"/>
+
+  <xs:element name="UpdateUserResponse" type="tns:UpdateUserResponse"/>
+
+  <xs:element name="UserDto" type="tns:UserDto"/>
+
+  <xs:element name="createUser" type="tns:createUser"/>
+
+  <xs:element name="createUserResponse" type="tns:createUserResponse"/>
+
+  <xs:element name="deleteUser" type="tns:deleteUser"/>
+
+  <xs:element name="deleteUserResponse" type="tns:deleteUserResponse"/>
+
+  <xs:element name="getActiveUsers" type="tns:getActiveUsers"/>
+
+  <xs:element name="getActiveUsersResponse" type="tns:getActiveUsersResponse"/>
+
+  <xs:element name="getAllUsers" type="tns:getAllUsers"/>
+
+  <xs:element name="getAllUsersResponse" type="tns:getAllUsersResponse"/>
+
+  <xs:element name="getUserById" type="tns:getUserById"/>
+
+  <xs:element name="getUserByIdResponse" type="tns:getUserByIdResponse"/>
+
+  <xs:element name="searchUsers" type="tns:searchUsers"/>
+
+  <xs:element name="searchUsersResponse" type="tns:searchUsersResponse"/>
+
+  <xs:element name="updateUser" type="tns:updateUser"/>
+
+  <xs:element name="updateUserResponse" type="tns:updateUserResponse"/>
+
+  <xs:complexType name="searchUsers">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:SearchUsersRequest"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SearchUsersRequest">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="searchUsersResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:GetAllUsersResponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="GetAllUsersResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="users" nillable="true" type="tns:UserDto"/>
+      <xs:element name="count" type="xs:int"/>
+      <xs:element minOccurs="0" name="status" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="UserDto">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="id" type="xs:long"/>
+      <xs:element minOccurs="0" name="name" type="xs:string"/>
+      <xs:element minOccurs="0" name="email" type="xs:string"/>
+      <xs:element minOccurs="0" name="phone" type="xs:string"/>
+      <xs:element minOccurs="0" name="address" type="xs:string"/>
+      <xs:element minOccurs="0" name="active" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="createUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="request" type="tns:CreateUserRequest"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CreateUserRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="user" type="tns:UserDto"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="createUserResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:CreateUserResponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CreateUserResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="user" type="tns:UserDto"/>
+      <xs:element minOccurs="0" name="status" type="xs:string"/>
+      <xs:element minOccurs="0" name="message" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="request" type="tns:DeleteUserRequest"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DeleteUserRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="userId" type="xs:long"/>
+      <xs:element minOccurs="0" name="username" type="xs:string"/>
+      <xs:element minOccurs="0" name="password" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteUserResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:DeleteUserResponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DeleteUserResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="status" type="xs:string"/>
+      <xs:element minOccurs="0" name="message" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="updateUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="request" type="tns:UpdateUserRequest"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="UpdateUserRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="userId" type="xs:long"/>
+      <xs:element minOccurs="0" name="user" type="tns:UserDto"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="updateUserResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:UpdateUserResponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="UpdateUserResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="user" type="tns:UserDto"/>
+      <xs:element minOccurs="0" name="status" type="xs:string"/>
+      <xs:element minOccurs="0" name="message" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getActiveUsers">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:GetActiveUsersRequest"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="GetActiveUsersRequest">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getActiveUsersResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:GetAllUsersResponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getUserById">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="request" type="tns:GetUserByIdRequest"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="GetUserByIdRequest">
+    <xs:sequence>
+      <xs:element form="qualified" minOccurs="0" name="userId" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getUserByIdResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:GetUserByIdResponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="GetUserByIdResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="user" type="tns:UserDto"/>
+      <xs:element minOccurs="0" name="status" type="xs:string"/>
+      <xs:element minOccurs="0" name="message" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getAllUsers">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="request" type="tns:GetAllUsersRequest"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="GetAllUsersRequest">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getAllUsersResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:GetAllUsersResponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="deleteUserResponse">
+    <wsdl:part element="ns1:deleteUserResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateUserResponse">
+    <wsdl:part element="ns1:updateUserResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createUser">
+    <wsdl:part element="ns1:createUser" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteUser">
+    <wsdl:part element="ns1:deleteUser" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getActiveUsers">
+    <wsdl:part element="ns1:getActiveUsers" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAllUsersResponse">
+    <wsdl:part element="ns1:getAllUsersResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="searchUsers">
+    <wsdl:part element="ns1:searchUsers" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="searchUsersResponse">
+    <wsdl:part element="ns1:searchUsersResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getActiveUsersResponse">
+    <wsdl:part element="ns1:getActiveUsersResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateUser">
+    <wsdl:part element="ns1:updateUser" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createUserResponse">
+    <wsdl:part element="ns1:createUserResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getUserByIdResponse">
+    <wsdl:part element="ns1:getUserByIdResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getUserById">
+    <wsdl:part element="ns1:getUserById" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAllUsers">
+    <wsdl:part element="ns1:getAllUsers" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="UserSoapService">
+    <wsdl:operation name="searchUsers">
+      <wsdl:input message="ns1:searchUsers" name="searchUsers">
+    </wsdl:input>
+      <wsdl:output message="ns1:searchUsersResponse" name="searchUsersResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createUser">
+      <wsdl:input message="ns1:createUser" name="createUser">
+    </wsdl:input>
+      <wsdl:output message="ns1:createUserResponse" name="createUserResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteUser">
+      <wsdl:input message="ns1:deleteUser" name="deleteUser">
+    </wsdl:input>
+      <wsdl:output message="ns1:deleteUserResponse" name="deleteUserResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateUser">
+      <wsdl:input message="ns1:updateUser" name="updateUser">
+    </wsdl:input>
+      <wsdl:output message="ns1:updateUserResponse" name="updateUserResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getActiveUsers">
+      <wsdl:input message="ns1:getActiveUsers" name="getActiveUsers">
+    </wsdl:input>
+      <wsdl:output message="ns1:getActiveUsersResponse" name="getActiveUsersResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUserById">
+      <wsdl:input message="ns1:getUserById" name="getUserById">
+    </wsdl:input>
+      <wsdl:output message="ns1:getUserByIdResponse" name="getUserByIdResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllUsers">
+      <wsdl:input message="ns1:getAllUsers" name="getAllUsers">
+    </wsdl:input>
+      <wsdl:output message="ns1:getAllUsersResponse" name="getAllUsersResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
 </wsdl:definitions>

@@ -151,14 +151,18 @@ Only the **DELETE** operation requires authentication:
 #### 2. Get User by ID
 **Request Body:**
 ```xml
-<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
-   <soapenv:Header/>
-   <soapenv:Body>
-      <GetUserByIdRequest>
-         <userId>1</userId>
-      </GetUserByIdRequest>
-   </soapenv:Body>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:ser="http://service.xmlsoapdemo.example.org/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <ser:getUserById>
+            <request xmlns="">
+                <ser:userId>1</ser:userId>
+            </request>
+        </ser:getUserById>
+    </soapenv:Body>
 </soapenv:Envelope>
+
 ```
 
 **Expected Response:** User details with success status
@@ -166,19 +170,22 @@ Only the **DELETE** operation requires authentication:
 #### 3. Create User
 **Request Body:**
 ```xml
-<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
-   <soapenv:Header/>
-   <soapenv:Body>
-      <CreateUserRequest>
-         <user>
-            <name>Test User</name>
-            <email>test@example.com</email>
-            <phone>+1234567890</phone>
-            <address>123 Test Street</address>
-            <active>true</active>
-         </user>
-      </CreateUserRequest>
-   </soapenv:Body>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:ser="http://service.xmlsoapdemo.example.org/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <ser:createUser>
+            <request xmlns="">
+                <user xmlns="">
+                    <address>123 Main St</address>
+                    <phone>+1234567890</phone>
+                    <name>John Doe</name>
+                    <active>true</active>
+                    <email>john001.doe@example.com</email>
+                </user>
+            </request>
+        </ser:createUser>
+    </soapenv:Body>
 </soapenv:Envelope>
 ```
 
@@ -187,41 +194,186 @@ Only the **DELETE** operation requires authentication:
 #### 4. Update User
 **Request Body:**
 ```xml
-<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
-   <soapenv:Header/>
-   <soapenv:Body>
-      <UpdateUserRequest>
-         <userId>1</userId>
-         <user>
-            <name>Updated Name</name>
-            <email>updated@example.com</email>
-            <phone>+9876543210</phone>
-            <address>456 Updated Street</address>
-            <active>true</active>
-         </user>
-      </UpdateUserRequest>
-   </soapenv:Body>
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:ser="http://service.xmlsoapdemo.example.org/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <ser:updateUser>
+            <request xmlns="">
+                <userId>1</userId>
+                <user xmlns="">
+                    <address>456 Updated Street</address>
+                    <phone>+9876543210</phone>
+                    <name>John Doe Updated</name>
+                    <active>true</active>
+                    <email>john.doe.updated@example.com</email>
+                </user>
+            </request>
+        </ser:updateUser>
+    </soapenv:Body>
 </soapenv:Envelope>
 ```
 
 **Expected Response:** Updated user details
-
+```xml
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+    <soap:Body>
+        <ns2:updateUserResponse xmlns:ns2="http://service.xmlsoapdemo.example.org/">
+            <return>
+                <user>
+                    <id>1</id>
+                    <name>John Doe Updated</name>
+                    <email>john.doe.updated@example.com</email>
+                    <phone>+9876543210</phone>
+                    <address>456 Updated Street</address>
+                    <active>true</active>
+                </user>
+                <status>success</status>
+                <message>User updated successfully</message>
+            </return>
+        </ns2:updateUserResponse>
+    </soap:Body>
+</soap:Envelope>
+```
 #### 5. Delete User (with Authentication)
 **Request Body:**
 ```xml
-<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
-   <soapenv:Header/>
-   <soapenv:Body>
-      <DeleteUserRequest>
-         <userId>1</userId>
-         <username>admin</username>
-         <password>admin123</password>
-      </DeleteUserRequest>
-   </soapenv:Body>
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:ser="http://service.xmlsoapdemo.example.org/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <ser:deleteUser>
+            <request xmlns="">
+                <userId>1</userId>
+                <username>admin</username>
+                <password>admin123</password>
+            </request>
+        </ser:deleteUser>
+    </soapenv:Body>
 </soapenv:Envelope>
 ```
 
 **Expected Response:** Success confirmation message
+```xml
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+<soap:Body>
+<ns2:deleteUserResponse xmlns:ns2="http://service.xmlsoapdemo.example.org/">
+<return>
+<status>success</status>
+<message>User with ID 1 has been deleted successfully</message>
+</return>
+</ns2:deleteUserResponse>
+</soap:Body>
+</soap:Envelope>
+```
+#### 6. Get Active Users
+**Request Body:**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:ser="http://service.xmlsoapdemo.example.org/">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <ser:getActiveUsers>
+      <arg0 xmlns=""/>
+    </ser:getActiveUsers>
+  </soapenv:Body>
+</soapenv:Envelope>
+```
+**Expected Response:** List of all active users with count and status
+```xml
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+    <soap:Body>
+        <ns2:getActiveUsersResponse xmlns:ns2="http://service.xmlsoapdemo.example.org/">
+            <return>
+                <users>
+                    <id>2</id>
+                    <name>Jane Smith</name>
+                    <email>jane.smith@example.com</email>
+                    <phone>+1234567891</phone>
+                    <address>456 Oak Ave, City, Country</address>
+                    <active>true</active>
+                </users>
+                <users>
+                    <id>3</id>
+                    <name>Bob Johnson</name>
+                    <email>bob.johnson@example.com</email>
+                    <phone>+1234567892</phone>
+                    <address>789 Pine Rd, City, Country</address>
+                    <active>true</active>
+                </users>
+                <users>
+                    <id>4</id>
+                    <name>Alice Brown</name>
+                    <email>alice.brown@example.com</email>
+                    <phone>+1234567893</phone>
+                    <address>321 Elm St, City, Country</address>
+                    <active>true</active>
+                </users>
+                <users>
+                    <id>6</id>
+                    <name>John Doe</name>
+                    <email>john001.doe@example.com</email>
+                    <phone>+1234567890</phone>
+                    <address>123 Main St</address>
+                    <active>true</active>
+                </users>
+                <count>4</count>
+                <status>success</status>
+            </return>
+        </ns2:getActiveUsersResponse>
+    </soap:Body>
+</soap:Envelope>
+```
+
+#### 7. Search Users by Name
+**Request Body:**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:ser="http://service.xmlsoapdemo.example.org/">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <ser:searchUsers>
+      <arg0 xmlns="">
+        <name>John</name>
+      </arg0>
+    </ser:searchUsers>
+  </soapenv:Body>
+</soapenv:Envelope>
+```
+
+**Expected Response:** Return user which match the name
+```xml
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+    <soap:Body>
+        <ns2:searchUsersResponse xmlns:ns2="http://service.xmlsoapdemo.example.org/">
+            <return>
+                <users>
+                    <id>3</id>
+                    <name>Bob Johnson</name>
+                    <email>bob.johnson@example.com</email>
+                    <phone>+1234567892</phone>
+                    <address>789 Pine Rd, City, Country</address>
+                    <active>true</active>
+                </users>
+                <users>
+                    <id>6</id>
+                    <name>John Doe</name>
+                    <email>john001.doe@example.com</email>
+                    <phone>+1234567890</phone>
+                    <address>123 Main St</address>
+                    <active>true</active>
+                </users>
+                <count>2</count>
+                <status>success</status>
+            </return>
+        </ns2:searchUsersResponse>
+    </soap:Body>
+</soap:Envelope>
+```
 
 ### Postman Collection Export
 
